@@ -36,6 +36,9 @@ EXTERNAL_WS = 5
 -- `mode` and `scale` are optional; they default to "preferred"/"auto" in monitors.lua.
 -- `left_width` puts that panel LEFT of the laptop instead of right; it is the panel's
 -- logical width (pixels / scale), which the laptop is shifted right by.
+-- `laptop_y` lowers the laptop panel by that many logical pixels relative to the
+-- external's top edge, to match how the screens physically line up (the cursor crosses
+-- between them only where their edges overlap vertically).
 -- Do not force 3840x2160@60 on the P27u-10 here: the mode applies and reports as active,
 -- but the panel goes dark, so something downstream of the modeset cannot carry it.
 -- The Q32V4 prefers 60 Hz but its EDID also lists 2560x1440@75.
@@ -48,7 +51,8 @@ EXTERNALS = {
     { monitor = MONITOR2, edid = "LEN P27u-10" },
     { monitor = MONITOR3, edid = "Q3279WG5B" },
     { monitor = MONITOR4, edid = "Q32V4WG5", mode = "2560x1440@75" },
-    { monitor = MONITOR5, edid = "U32J59x", mode = "3840x2160@60", scale = 1.25, left_width = 3840 / 1.25 },
+    { monitor = MONITOR5, edid = "U32J59x", mode = "3840x2160@60", scale = 1.25, left_width = 3840 / 1.25,
+      laptop_y = 2160 / 1.25 / 2 }, -- sits higher: laptop top edge meets its middle
 }
 
 -- Connected panels are read straight from DRM sysfs, not from hyprctl: the config is
@@ -120,6 +124,8 @@ WS_LAYOUT = { { monitor = MONITOR1, workspaces = block(1, LAPTOP_WS) } }
 -- Derived: consumed by monitors.lua. X of the laptop panel, non-zero when a connected
 -- external sits to its left.
 LAPTOP_X = 0
+-- Derived: consumed by monitors.lua. Y of the laptop panel, from the external's `laptop_y`.
+LAPTOP_Y = 0
 
 local next_ws = LAPTOP_WS + 1
 for _, plugged in ipairs(externals) do
@@ -128,6 +134,7 @@ for _, plugged in ipairs(externals) do
         if ext.monitor ~= "" and plugged.edid:find(ext.edid, 1, true) then
             monitor = ext.monitor
             if ext.left_width then LAPTOP_X = ext.left_width end
+            if ext.laptop_y then LAPTOP_Y = ext.laptop_y end
             break
         end
     end

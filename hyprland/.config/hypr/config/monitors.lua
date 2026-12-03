@@ -16,7 +16,7 @@ LAPTOP_LOGICAL_WIDTH = 1600
 hl.monitor({
     output    = MONITOR1,
     mode      = "preferred",
-    position  = LAPTOP_X .. "x0",
+    position  = LAPTOP_X .. "x" .. LAPTOP_Y,
     scale     = 1.6,
 })
 
