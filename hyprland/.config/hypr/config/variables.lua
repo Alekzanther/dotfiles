@@ -52,7 +52,7 @@ EXTERNALS = {
     { monitor = MONITOR3, edid = "Q3279WG5B" },
     { monitor = MONITOR4, edid = "Q32V4WG5", mode = "2560x1440@75" },
     { monitor = MONITOR5, edid = "U32J59x", mode = "3840x2160@60", scale = 1.25, left_width = 3840 / 1.25,
-      laptop_y = 2160 / 1.25 / 2 }, -- sits higher: laptop top edge meets its middle
+      laptop_y = 930 }, -- sits higher: laptop top edge meets just below its middle (~44 px per cm)
 }
 
 -- Connected panels are read straight from DRM sysfs, not from hyprctl: the config is
