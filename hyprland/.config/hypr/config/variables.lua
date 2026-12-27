@@ -15,6 +15,7 @@ MONITOR2 = "desc:Lenovo Group Limited LEN P27u-10 0x52364D54" -- external (offic
 MONITOR3 = "desc:AOC Q3279WG5B 0x00000D75"                     -- external (home)
 MONITOR4 = "desc:AOC Q32V4WG5 QHPP2HA000413"                   -- external (AOC Q32V4, HDMI)
 MONITOR5 = "desc:Samsung Electric Company U32J59x H4LR800448"   -- external (Samsung U32J59x 4K, HDMI)
+MONITOR6 = "desc:Ancor Communications Inc VX238 EBLMRS017054"   -- external (ASUS VX238 1080p, HDMI), sits left of the laptop
 PRIMARY_MONITOR = MONITOR1
 
 -- Render on the NVIDIA dGPU instead of the iGPU when, at login, an external is plugged
@@ -53,6 +54,7 @@ EXTERNALS = {
     { monitor = MONITOR4, edid = "Q32V4WG5", mode = "2560x1440@75" },
     { monitor = MONITOR5, edid = "U32J59x", mode = "3840x2160@60", scale = 1.25, left_width = 3840 / 1.25,
       laptop_y = 1000 }, -- sits higher: laptop top edge meets just below its middle (~44 px per cm)
+    { monitor = MONITOR6, edid = "VX238", scale = 1, left_width = 1920 },
 }
 
 -- Connected panels are read straight from DRM sysfs, not from hyprctl: the config is
